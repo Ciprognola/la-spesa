@@ -26,7 +26,7 @@
 
 ## Install
 - **Android 6 or newer:** open [the latest release](../../releases/latest), download the `.apk` under Assets, open it and allow installs from your browser. The app tells you when there is a new version, and installs it after you confirm.
-- **iPhone:** not yet. An installable web app is planned.
+- **iPhone, or any browser:** open [the web version](https://laspesa.xyz/) in Safari, tap Share, then Add to Home Screen. It opens like an app and works without internet. It needs iOS 16.4 or newer, and lives on the branch [`web`](../../tree/web).
 
 ## Build
 ```sh
