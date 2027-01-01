@@ -100,6 +100,7 @@ main{padding:10px 12px 0;max-width:640px;margin:0 auto}
 .gprog .bgc{stroke:var(--line)} .gprog .fgc{stroke:var(--cc,var(--leaf));stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1)}
 .chev{width:18px;height:18px;color:var(--muted);transition:transform .25s;flex:none}
 .group.collapsed .chev{transform:rotate(-90deg)}
+.legal{font-size:.78rem;text-align:center;margin:14px 8px 4px}
 .gtools{display:flex;gap:8px;padding:0 16px 8px;flex-wrap:wrap}
 .gtools a,.gtools button{font-size:.82rem;font-weight:700;color:var(--leaf);background:var(--chip);border:0;border-radius:999px;padding:5px 11px;text-decoration:none}
 .group.collapsed .rows,.group.collapsed .gtools,.group.collapsed .addrow,.group.collapsed .uses{display:none}
@@ -566,6 +567,8 @@ const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catc
 const clone = o => JSON.parse(JSON.stringify(o));
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* "Open recipe · giallozafferano.it": the link says whose recipe it is */
+const srcLabel = u => { const m = /^https?:\/\/([^/?#]+)/i.exec(u || ""), h = m ? m[1].replace(/^(www|ricette|blog)\./i, "") : ""; return t("openRecipe") + (h ? " · " + h : ""); };
 const $ = id => document.getElementById(id);
 const pick = a => Array.isArray(a) ? a[Math.floor(Math.random() * a.length)] : a;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1733,7 +1736,7 @@ function render(){
           ${total ? `<span class="gprog" aria-label="${esc(t("ofTotal", { d: done, t: total }))}">${ring(done, total)}</span>` : ""}
           <svg class="chev"><use href="#i-chev"/></svg>
         </button>
-        ${gr.source || ck && gr.sec && CookPage.guided(gr.sec) ? `<div class="gtools">${gr.source ? `<a href="${esc(gr.source)}" data-open="${esc(gr.source)}">${esc(t("openRecipe"))}</a>` : ""}${ck && gr.sec && CookPage.guided(gr.sec) ? `<button type="button" data-cook="now:${esc(gr.sec.id)}">👨‍🍳 ${esc(t("cookGo"))}</button>` : ""}</div>` : ""}
+        ${gr.source || ck && gr.sec && CookPage.guided(gr.sec) ? `<div class="gtools">${gr.source ? `<a href="${esc(gr.source)}" data-open="${esc(gr.source)}">${esc(srcLabel(gr.source))}</a>` : ""}${ck && gr.sec && CookPage.guided(gr.sec) ? `<button type="button" data-cook="now:${esc(gr.sec.id)}">👨‍🍳 ${esc(t("cookGo"))}</button>` : ""}</div>` : ""}
         ${gr.sec && gr.sec.uses.length ? usesHtml(gr.sec) : ""}
         <div class="donebar">${esc(t("allIn", { n: total }))}</div>
         <ul class="rows">${rows.map(r => rowHtml(r, hl)).join("")}</ul>
@@ -2006,6 +2009,7 @@ function openMenu(){
       ${li("theme", t("theme"), "", val(th[prefs.theme]))}
       ${window.Update ? Update.row(li, val) : ""}
     </ul>
+    <p class="tip legal">${esc(t("legal"))}</p>
     <div class="btns"><button class="btn" type="button" data-close>${esc(t("close"))}</button></div>`, null);
   form.querySelectorAll("[data-m]").forEach(b => b.onclick = () => menuAction(b.dataset.m));
   drawDog(form.querySelector("[data-m=pet] canvas"), "sit2"); paintScenes(form, "mscene"); paintWear(form);

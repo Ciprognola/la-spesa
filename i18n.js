@@ -7,6 +7,7 @@ window.LS_LANGS = { en: "English", it: "Italiano", fr: "Français", nl: "Nederla
 
 window.LS_UI = {
   en: {
+    legal: "La Spesa is a free hobby project, not connected to any supermarket, brand or recipe site. Their names belong to them. Every dish links to the recipe it follows.",
     upT: "Updates", upV: "Version {x}", upReady: "Version {x} is ready", upTo: "Update to {x}", upSee: "See", upGo: "Update now", upLater: "Not now", upLook: "Looking for a newer version…", upNone: "You have the newest version.", upOff: "I can't look for updates now. Try again when you are online.", upPc: "Downloading… {x}%", upAsk: "Android asks you to confirm. The first time it also asks to allow installs from La Spesa.", upErr: "The update didn't work. You can download it from the web page instead.", upWeb: "Open the web page", upKeep: "Your list and your dog stay as they are.",
     byRecipe: "Recipes", byAisle: "Aisles", add: "Add", editing: "Editing the list", done: "Done",
     empty: "The list is empty. Tap <b>Add</b> to put something on it, or import a list from the menu.",
@@ -43,6 +44,7 @@ window.LS_UI = {
     also: "Also:", updated: "List updated ({n} items). Your ticks are still there."
   },
   it: {
+    legal: "La Spesa è un progetto gratuito fatto per passione, non legato a supermercati, marchi o siti di ricette. I nomi appartengono a loro. Ogni piatto ha il link alla ricetta che segue.",
     upT: "Aggiornamenti", upV: "Versione {x}", upReady: "È pronta la versione {x}", upTo: "Aggiorna alla {x}", upSee: "Vedi", upGo: "Aggiorna ora", upLater: "Non ora", upLook: "Cerco una versione più nuova…", upNone: "Hai già la versione più nuova.", upOff: "Ora non riesco a cercare aggiornamenti. Riprova quando sei online.", upPc: "Scarico… {x}%", upAsk: "Android ti chiede conferma. La prima volta chiede anche di permettere le installazioni da La Spesa.", upErr: "L'aggiornamento non è riuscito. Puoi scaricarlo dalla pagina web.", upWeb: "Apri la pagina web", upKeep: "La tua lista e il tuo cane restano come sono.",
     byRecipe: "Ricette", byAisle: "Reparti", add: "Aggiungi", editing: "Modifica della lista", done: "Fatto",
     empty: "La lista è vuota. Tocca <b>Aggiungi</b> o importa una lista dal menu.",
@@ -79,6 +81,7 @@ window.LS_UI = {
     also: "Anche:", updated: "Lista aggiornata ({n} prodotti). Le spunte restano."
   },
   fr: {
+    legal: "La Spesa est un projet gratuit, fait par passion, sans lien avec les supermarchés, marques ou sites de recettes. Leurs noms leur appartiennent. Chaque plat a un lien vers la recette qu'il suit.",
     upT: "Mises à jour", upV: "Version {x}", upReady: "La version {x} est prête", upTo: "Passer à la {x}", upSee: "Voir", upGo: "Mettre à jour", upLater: "Pas maintenant", upLook: "Je cherche une version plus récente…", upNone: "Vous avez la version la plus récente.", upOff: "Impossible de chercher des mises à jour. Réessayez quand vous êtes en ligne.", upPc: "Téléchargement… {x}%", upAsk: "Android vous demande de confirmer. La première fois, il demande aussi d'autoriser les installations depuis La Spesa.", upErr: "La mise à jour n'a pas fonctionné. Vous pouvez la télécharger depuis la page web.", upWeb: "Ouvrir la page web", upKeep: "Votre liste et votre chien restent comme ils sont.",
     byRecipe: "Recettes", byAisle: "Rayons", add: "Ajouter", editing: "Modification de la liste", done: "OK",
     empty: "La liste est vide. Touchez <b>Ajouter</b> ou importez une liste depuis le menu.",
@@ -115,6 +118,7 @@ window.LS_UI = {
     also: "Aussi :", updated: "Liste mise à jour ({n} produits). Les coches restent."
   },
   nl: {
+    legal: "La Spesa is een gratis hobbyproject en heeft geen band met supermarkten, merken of receptensites. Hun namen zijn van hen. Bij elk gerecht staat een link naar het recept.",
     upT: "Updates", upV: "Versie {x}", upReady: "Versie {x} staat klaar", upTo: "Bijwerken naar {x}", upSee: "Bekijk", upGo: "Nu bijwerken", upLater: "Niet nu", upLook: "Ik zoek een nieuwere versie…", upNone: "Je hebt de nieuwste versie.", upOff: "Ik kan nu niet naar updates zoeken. Probeer het opnieuw als je online bent.", upPc: "Downloaden… {x}%", upAsk: "Android vraagt je om te bevestigen. De eerste keer vraagt het ook om installaties vanuit La Spesa toe te staan.", upErr: "De update is niet gelukt. Je kunt hem ook downloaden van de webpagina.", upWeb: "Open de webpagina", upKeep: "Je lijst en je hond blijven zoals ze zijn.",
     byRecipe: "Recepten", byAisle: "Schappen", add: "Toevoegen", editing: "Lijst bewerken", done: "Klaar",
     empty: "De lijst is leeg. Tik op <b>Toevoegen</b> of importeer een lijst via het menu.",

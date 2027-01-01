@@ -4,13 +4,14 @@ const FILES = {
  "bone.png": "516923c3b034c406",
  "cook-art.js": "008137fb0ed8dfb6",
  "cook-dishes.js": "8fefa4dbcbbffa33",
- "cook-lab.js": "d341fd2bcc9df467",
+ "cook-lab.js": "1cb358e650b61af0",
  "cook.js": "f3f1a78838d4aa6a",
  "default-list.js": "9a09b608d214737f",
  "dish-add.js": "38f46693a4165ce6",
  "dishes.js": "e35c85bef683a4bc",
  "dog.png": "dbfe3904b43ff7eb",
  "effects.js": "cf32093457e507d5",
+ "fonts/OFL.txt": "36e04c783bae19c7",
  "fonts/atkinson-hyperlegible-latin-400-normal.woff2": "47874c3b91047e45",
  "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "beefa9e2827a001e",
  "fonts/fredoka-latin-500-normal.woff2": "d9ca0de0aaddc3bf",
@@ -19,14 +20,14 @@ const FILES = {
  "gear.js": "3ee045a563eb55f7",
  "i18n-cook.js": "ef85235c9cc89687",
  "i18n-guide.js": "bb2c396776d18f5a",
- "i18n.js": "34d510b94ed76a00",
+ "i18n.js": "9f76df97244487e0",
  "icons/kiwimango-180.png": "6f5fb6e84243ed81",
  "icons/summer-180.png": "99e3b94a8bee8886",
  "icons/usagi-180.png": "4359a096f262a827",
  "icons/usagi-192.png": "e7afa4ebded07661",
  "icons/usagi-512.png": "e53954317ce4de96",
  "icons/usagi-mask-512.png": "d473b3db8a667127",
- "index.html": "133f7f887b373912",
+ "index.html": "57c7b3913ed9df78",
  "journey.js": "66e4d344997d479b",
  "kit.js": "db446677503109f2",
  "kiwimango.png": "ea3a62cada6f1c5d",
@@ -38,13 +39,13 @@ const FILES = {
  "pixels.js": "fb37b23acecd1c73",
  "products.js": "1bcf89b7324e6c46",
  "shows.js": "25bf082224ea1839",
- "smoothie-lab.js": "fa9b82dc8bf97c2f",
+ "smoothie-lab.js": "d9ed4f3aa5e85651",
  "smoothies.js": "4d69400b30dc26a4",
  "stores.js": "1f08f3af7198605f",
  "summer.png": "b1d1789a09df9fe1",
  "web.js": "039f2c6d4f5c0a4b",
  "welcome.js": "ec4820cf158dc53e"
-}, CACHE = "laspesa-c57042e158c9";
+}, CACHE = "laspesa-dff06d6cbb6e";
 const sum = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 16);
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);

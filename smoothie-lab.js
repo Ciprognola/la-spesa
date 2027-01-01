@@ -286,7 +286,7 @@ window.SmooPage = (() => {
         <h3>${esc(t("smHow"))} ${tl}</h3><ol class="lsteps">${A2.map((a, i) => rowOf(a, i, into.length)).join("")}</ol></div></div>
         <div class="lbody"><p class="ltip">${esc([f.tip, t("smMax")].filter(Boolean).join(" "))}</p>
         <button type="button" class="btn made${done ? " on" : ""}" data-made aria-pressed="${done}">${done ? "✓ " : ""}${esc(t("smMade"))}</button>
-        ${f.source ? `<a class="lsrc" href="${esc(f.source)}" data-src="${esc(f.source)}">${esc(t("openRecipe"))}</a>` : ""}
+        ${f.source ? `<a class="lsrc" href="${esc(f.source)}" data-src="${esc(f.source)}">${esc(srcLabel(f.source))}</a>` : ""}
         ${r ? Kit.buy({ note: cur.step ? t("smAlready") : "", on: e ? L.glassTxt(L.glasses(r, e.times, e.vessel)) : "", rows: L.preview(r, times, vessel).map(p => ({ icon: p.icon, name: p.name, qty: p.qty, small: p.on && !e ? t("smAlso", { x: p.on }) : "" })),
           top: `<div class="seg">${seg(times === 1, `data-times="1"`, t("smOnce"), L.glassTxt(glassesOf(1)))}${seg(times > 1, `data-times="week"`, t("smWeek"), L.glassTxt(glassesOf(week)))}</div>${times > 1 ? Kit.many({ label: t("smMany"), n: week, min: 2, max: 14, show: glassesOf(week) }) : ""}` }) : ""}
         ${r && r.from ? `<button type="button" class="lforget" data-forget>${esc(t("smForget"))}</button>` : ""}</div>`;

@@ -10,4 +10,6 @@ It is the same app as the [Android version](https://github.com/Ciprognola/la-spe
 - A new version comes by itself: it is fetched while you use the app and starts the next time you open it.
 - There is no vibration on iPhone, and the icon is that of the dog you had when you added the app.
 
-MIT licensed. See [LICENSE](LICENSE).
+Where the recipes come from, and why the supermarkets' names are in here: see [the main page](https://github.com/Ciprognola/la-spesa#where-the-recipes-come-from). La Spesa is not connected to any supermarket, brand or recipe site.
+
+MIT licensed, see [LICENSE](LICENSE). The fonts are under the [SIL Open Font License](fonts/OFL.txt).

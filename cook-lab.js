@@ -59,7 +59,7 @@ window.CookPage = (() => {
   function html(){
     const secs = visSections().filter(isDish), N = now(), S = saved().filter(r => !N.some(n => key(n) === key(r))), lack = secs.filter(s => !guided(s) && (s.cook || secs.some(own)));
     return (N.length ? Kit.picked(t("cookPicked", { n: N.length })) : `<p class="stip">${esc(t("cookS"))}</p>`)
-      + (N.length || lack.length ? (N.length ? grid(N, t("cookNow")) : `<h2 class="sh2">${esc(t("cookNow"))}</h2>`) + lack.map(s => `<div class="cnone"><b>${esc(s.title)}</b><p>${esc(s.cook ? s.cook.why || t("cookNone") : t("cookMiss"))}</p>${s.source ? `<a href="${esc(s.source)}" data-open="${esc(s.source)}">${esc(t("openRecipe"))}</a>` : ""}</div>`).join("") : "")
+      + (N.length || lack.length ? (N.length ? grid(N, t("cookNow")) : `<h2 class="sh2">${esc(t("cookNow"))}</h2>`) + lack.map(s => `<div class="cnone"><b>${esc(s.title)}</b><p>${esc(s.cook ? s.cook.why || t("cookNone") : t("cookMiss"))}</p>${s.source ? `<a href="${esc(s.source)}" data-open="${esc(s.source)}">${esc(srcLabel(s.source))}</a>` : ""}</div>`).join("") : "")
       + grid(S, t("cookLib")) + (N.length || S.length || lack.length ? `<h2 class="sh2">${esc(t("cookBook"))}</h2>` : "")
       + `<div class="field"><input id="cFind" type="search" value="${esc(bfind)}" aria-label="${esc(t("lcSearch"))}" placeholder="${esc(t("lcSearch"))}"></div>${Kit.filters(bfrom, "data-cfrom")}<div id="cBook">${bookHtml()}</div>`;
   }
@@ -107,7 +107,7 @@ window.CookPage = (() => {
         : `<p>${esc(t("cookPrepS"))}</p>${I.length ? `<div class="cwarn"><b>⚠ ${esc(t("cookWarn"))}</b><ul>${I.map(x => `<li>${esc(x.why || t("ck_" + x.k, { x: x.x }))}</li>`).join("")}${R.cook.steps.map((x, i) => x.unsure && x.unsure !== "?" ? `<li>${i + 1}. ${esc(x.unsure)}</li>` : "").join("")}</ul></div>` : ""}`}</div></div>
       ${labVerb ? `<div class="clab">${Object.keys(C.VERBS).filter(v => v !== "other").map(v => `<button type="button" data-cverb="${v}" class="${v === labVerb ? "on" : ""}" aria-pressed="${v === labVerb}">${esc(t("cv_" + v))}</button>`).join("")}</div>` : `<div class="lbody">${at === 0 ? buy() + `<h3>${esc(t("cookTools"))}</h3><p class="ltip">${esc(tools.map(placeName).join(" · "))}</p>` : ""}
         <h3>${esc(t("cookAll"))}</h3><ol class="lsteps">${R.cook.steps.map((x, i) => `<li class="${i + 1 === at ? "now" : i + 1 < at ? "past" : ""}"><button type="button" class="srow" data-cgo="${i + 1}"${i + 1 === at ? ` aria-current="step"` : ""}><span class="ord">${i + 1}</span><span class="txt"><b>${esc(title(x))}${x.unsure ? " ⚠" : ""}</b><small>${esc(x.text)}</small></span>${x.min ? `<span class="amt">${esc(span(x.min))}</span>` : ""}</button></li>`).join("")}</ol>
-        <p class="ltip">${esc(t(R.dish ? "cookByUs" : "cookByAI"))}</p>${end ? "" : made}${R.source ? `<a class="lsrc" href="${esc(R.source)}" data-csrc="${esc(R.source)}">${esc(t("openRecipe"))}</a>` : ""}${at === 0 ? "" : buy()}
+        <p class="ltip">${esc(t(R.dish ? "cookByUs" : "cookByAI"))}</p>${end ? "" : made}${R.source ? `<a class="lsrc" href="${esc(R.source)}" data-csrc="${esc(R.source)}">${esc(srcLabel(R.source))}</a>` : ""}${at === 0 ? "" : buy()}
         ${R.id.startsWith("lib:") ? `<button type="button" class="lforget" data-cforget>${esc(t("cookForget"))}</button>` : ""}</div>`}`;
     paintPix(el); el.scrollTop = 0; paint(performance.now());
   }
