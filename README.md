@@ -1,6 +1,6 @@
 # La Spesa on the web 🛒🐕
 
-This branch is the web version of La Spesa, for iPhone and every other browser. Everything on it is online at **https://ciprognola.github.io/la-spesa/**.
+This branch is the web version of La Spesa, for iPhone and every other browser. Everything on it is online at **https://laspesa.xyz/**.
 
 **On an iPhone:** open the address in Safari, tap Share, then Add to Home Screen. From then on it opens like an app and works without internet. It needs iOS 16.4 or newer.
 

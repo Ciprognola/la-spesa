@@ -26,7 +26,7 @@ const FILES = {
  "icons/usagi-192.png": "e7afa4ebded07661",
  "icons/usagi-512.png": "e53954317ce4de96",
  "icons/usagi-mask-512.png": "d473b3db8a667127",
- "index.html": "bf5dabc2e02163d0",
+ "index.html": "133f7f887b373912",
  "journey.js": "66e4d344997d479b",
  "kit.js": "db446677503109f2",
  "kiwimango.png": "ea3a62cada6f1c5d",
@@ -44,7 +44,7 @@ const FILES = {
  "summer.png": "b1d1789a09df9fe1",
  "web.js": "039f2c6d4f5c0a4b",
  "welcome.js": "ec4820cf158dc53e"
-}, CACHE = "laspesa-2a7f749db9c7";
+}, CACHE = "laspesa-c57042e158c9";
 const sum = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 16);
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
