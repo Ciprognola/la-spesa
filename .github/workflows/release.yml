@@ -1,0 +1,25 @@
+# Publishes a GitHub release for every folder that has none yet: <tag>/{*.apk, notes.md, title, commit}.
+name: release
+on:
+  push:
+    branches: [builds]
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    if: github.event.repository.private   # not in a public repo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for d in $(ls -d v*/ nightly-*/ 2>/dev/null | sort -V); do
+            tag=${d%/}
+            if gh release view "$tag" >/dev/null 2>&1; then echo "$tag: there already"; continue; fi
+            (cd "$tag" && sha256sum -c SHA256SUMS)
+            case $tag in nightly-*) kind="--prerelease --latest=false";; *) kind="--latest";; esac
+            gh release create "$tag" "$tag"/*.apk --target "$(cat "$tag/commit")" --title "$(cat "$tag/title")" --notes-file "$tag/notes.md" $kind
+          done
