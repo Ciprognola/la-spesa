@@ -58,7 +58,7 @@ const Journey = (() => {
     () => how() === "local" ? review() : `${d.tut ? `<span class="prac">${esc(t("pracTag"))}</span>` : ""}<h2>${esc(t("jClaudeTitle"))}</h2>${d.tut ? `<p class="lnote">${esc(t("tutAI"))}</p><br>` : ""}
       <ol class="jdo"><li class="${d.copied ? "ok" : ""}"><b>${esc(t("jCopyTitle"))}</b><p>${esc(t("jCopyTip"))}</p><div class="btns"><button class="btn primary" type="button" data-copy>${esc(d.copied ? "✓ " + t("jCopied") : t("jCopy"))}</button>${A && A.share ? `<button class="btn" type="button" data-shareprompt>${esc(t("jShare"))}</button>` : ""}</div>${d.copied ? `<p class="jprev">${esc(t("jStarts"))}<br>“${esc(window.LS_PROMPT_START)}…”</p>` : ""}</li>
       <li><b>${esc(t("jOpenTitle"))}</b><p>${esc(t("jOpenTip"))}</p><div class="wais" role="group" aria-label="${esc(t("aiWhich"))}">${Object.entries(window.LS_AIS).map(([k, a]) => `<button type="button" data-ai="${k}" aria-pressed="${aiKey() === k}" class="${aiKey() === k ? "on" : ""}"><i style="background:${a.color}">${esc(a.name ? a.name[0] : "?")}</i>${esc(a.name || t("aiOther"))}</button>`).join("")}</div>${aiUrl() ? `<div class="btns"><button class="btn" type="button" data-ai-open>${esc(t("aiOpen", { x: window.LS_AIS[aiKey()].name }))}</button></div>` : ""}</li>
-      <li class="${d.answer ? "ok" : ""}"><b>${esc(t("jAnswerTitle"))}</b><div class="btns"><button class="btn" type="button" data-paste="answer">📋 ${esc(t("jPaste"))}</button></div><div class="field"><textarea id="jAnswer" aria-label="${esc(t("jAnswerTitle"))}" placeholder='{ "sections": [ … ] }'>${esc(d.answer)}</textarea></div></li></ol>`
+      <li class="${d.answer ? "ok" : ""}"><b>${esc(t("jAnswerTitle"))}</b><div class="btns"><button class="btn" type="button" data-paste="answer">📋 ${esc(t("jPaste"))}</button><button class="btn" type="button" data-openfile>📂 ${esc(t("fileBtn"))}</button></div><div class="field"><textarea id="jAnswer" aria-label="${esc(t("jAnswerTitle"))}" placeholder='{ "sections": [ … ] }'>${esc(d.answer)}</textarea></div></li></ol>`
   ];
   const lines = () => d.text.split("\n").map(x => x.trim()).filter(Boolean), local = () => how() === "local", mine = () => load(K.words, {});
   function put1(txt, all){   // adds a text to the lines; all: the text is all there is
@@ -78,7 +78,7 @@ const Journey = (() => {
   }
   const linkRows = () => d.links.map((l, i) => `<li><span>${esc(l.replace(/^https?:\/\/(www\.)?/, ""))}</span><button type="button" data-unlink="${i}" aria-label="${esc(t("remove"))}">×</button></li>`).join("");
   const writer = ph => `<div class="field wadd"><textarea id="jText" rows="1" aria-label="${esc(t("jTextTitle"))}" placeholder="${esc(ph)}">${esc(d.draft)}</textarea><button type="button" class="btn primary" data-wadd>${esc(t("add"))}</button></div>
-      <button class="btn jpaste" type="button" data-paste="text">📋 ${esc(t("wlPaste"))}</button><div class="wtidy" id="jTidy" aria-live="polite">${tidyHtml()}</div>`;
+      <button class="btn jpaste" type="button" data-paste="text">📋 ${esc(t("wlPaste"))}</button>${d.tut ? "" : `<button class="btn jpaste" type="button" data-openfile>📂 ${esc(t("fileBtn"))}</button>`}<div class="wtidy" id="jTidy" aria-live="polite">${tidyHtml()}</div>`;
   /* the field goes to the lines without a redraw, so the keyboard stays up */
   const isList = txt => /"(sections|items)"\s*:/.test(txt) && txt.includes("{");
   function bring(txt){

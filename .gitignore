@@ -1,6 +1,0 @@
-*.keystore
-*.jks
-*.apk
-*.idsig
-app/build/
-.DS_Store

@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ece2">
 <title>La Spesa</title>
+<meta name="description" content="A shopping list with a dog in it. Write what you need or pick a dish, check the list, and shop. In English, Italian, French and Dutch.">
+<meta property="og:title" content="La Spesa">
+<meta property="og:description" content="A shopping list with a dog in it">
+<meta property="og:image" content="https://ciprognola.github.io/la-spesa/icons/usagi-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/usagi-192.png">
+<link rel="apple-touch-icon" href="icons/usagi-180.png">
+<meta name="apple-mobile-web-app-title" content="La Spesa">
+<script>try { new RegExp("(?<!a)b"); } catch(e){ document.addEventListener("DOMContentLoaded", function(){ document.body.textContent = "La Spesa needs a newer browser: iOS 16.4 or later on an iPhone."; }); }</script>
 <style>
 @font-face{font-family:"Fredoka";font-weight:500;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Fredoka";font-weight:600;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
@@ -452,6 +461,9 @@ main.sback{animation:sback .33s cubic-bezier(.5,0,.9,.6) both} @keyframes sback{
 .cfacts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px} .cfacts .fact,.cfacts .chip{border:0;border-radius:12px;background:var(--chip);color:var(--ink);padding:8px 12px;font-weight:700;font-size:.92rem;min-height:40px;display:flex;align-items:center} .cfacts .chip{min-height:44px;background:var(--ink);color:var(--bg);font-variant-numeric:tabular-nums} .cfacts .chip.run{background:var(--leaf);color:var(--card)} .cfacts .chip.ring{background:var(--tomato);color:#fff} .cfacts .wide{flex:1 1 100%}
 .cwarn{background:color-mix(in srgb,var(--gold) 26%,var(--card));border-radius:14px;padding:10px 14px;margin:0 0 10px} .cstep p.cwarn{font-size:.96rem} .cwarn ul{margin:6px 0 0;padding-left:18px} .cwarn li{margin:3px 0}
 .clab{display:flex;flex-wrap:wrap;gap:6px;max-width:600px;margin:0 auto;padding:8px 16px} .clab button{border:0;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);padding:8px 10px;min-height:42px;font-weight:700;font-size:.86rem;color:var(--ink)} .clab .on{background:var(--ink);color:var(--bg)}
+/* web: a sheet may cover the welcome, and an iPhone zooms in on fields with smaller letters */
+#sheet{z-index:54} .jpaste+.jpaste{margin-top:8px} .wshare{width:1.3em;height:1.3em;vertical-align:-.25em;fill:none;stroke:var(--leaf);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@supports (-webkit-touch-callout:none){ input,textarea,select{font-size:max(16px,1em)!important} }
 </style>
 </head>
 <body>
@@ -841,7 +853,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener && matchMedia("(pref
 /* ================= sound (synthesised, no files) ================= */
 const Sfx = (() => {
   let ctx = null;
-  const ok = () => { if (!prefs.sound) return null; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch(e){ return null; } return ctx; };
+  const ok = () => { if (!prefs.sound) return null; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== "running") ctx.resume(); } catch(e){ return null; } return ctx; };
   function tone(f, t0, dur, type, vol, f2){
     const c = ok(); if (!c) return; const tt = c.currentTime + t0;
     const o = c.createOscillator(), g = c.createGain();
@@ -2138,7 +2150,7 @@ setTimeout(() => {
 <script src="journey.js"></script>
 <script src="dish-add.js"></script>
 <script src="welcome.js"></script>
-<script src="update.js"></script>
 <script>if (prefs.fresh) Welcome.open(false);</script>
+<script src="web.js"></script>
 </body>
 </html>
